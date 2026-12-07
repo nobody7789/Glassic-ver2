@@ -6,6 +6,7 @@ const StudentSidebar = ({ activeTab, setActiveTab, activeClass, activeClasses = 
     { id: 'overview', label: 'Tổng quan', icon: '📊' },
     { id: 'my-class', label: 'Lớp học của tôi', icon: '🏫' },
     { id: 'attendance', label: 'Điểm danh', icon: '📋' },
+    { id: 'tuition', label: 'Học phí (MetaMask)', icon: '🦊' },
     { id: 'profile', label: 'Hồ sơ cá nhân', icon: '👤' }
   ];
 

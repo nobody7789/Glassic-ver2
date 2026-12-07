@@ -2,15 +2,18 @@ import Link from 'next/link';
 
 export default ({ currentUser }) => {
   const links = [
+    { label: 'Xác minh học phí', href: '/verify' },
     !currentUser && { label: 'Đăng nhập', href: '/auth/signin' },
     !currentUser && { label: 'Đăng ký Admin', href: '/auth/signup' },
     currentUser && currentUser.role === 'ADMIN' && { label: 'Lớp học', href: '/?tab=classes' },
     currentUser && currentUser.role === 'ADMIN' && { label: 'Giáo viên', href: '/?tab=teachers' },
     currentUser && currentUser.role === 'ADMIN' && { label: 'Học sinh', href: '/?tab=students' },
+    currentUser && currentUser.role === 'ADMIN' && { label: 'Học phí', href: '/?tab=tuition' },
     currentUser && currentUser.role === 'TEACHER' && { label: 'Lớp của tôi', href: '/' },
     currentUser && currentUser.role === 'STUDENT' && { label: 'Thời khóa biểu', href: '/?tab=schedule' },
     currentUser && currentUser.role === 'STUDENT' && { label: 'Lớp học', href: '/?tab=my-class' },
     currentUser && currentUser.role === 'STUDENT' && { label: 'Điểm danh', href: '/?tab=attendance' },
+    currentUser && currentUser.role === 'STUDENT' && { label: 'Học phí', href: '/?tab=tuition' },
     currentUser && { label: 'Đăng xuất', href: '/auth/signout' },
   ]
     .filter((linkConfig) => linkConfig)

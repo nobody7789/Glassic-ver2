@@ -6,6 +6,7 @@ import StudentScheduleView from './StudentScheduleView';
 import StudentOverviewView from './StudentOverviewView';
 import StudentClassView from './StudentClassView';
 import StudentAttendanceView from './StudentAttendanceView';
+import StudentTuitionView from './StudentTuitionView';
 import StudentProfileView from './StudentProfileView';
 
 const StudentDashboard = ({ currentUser }) => {
@@ -109,6 +110,8 @@ const StudentDashboard = ({ currentUser }) => {
             attendance={studentData?.attendance}
           />
         );
+      case 'tuition':
+        return <StudentTuitionView />;
       case 'profile':
         return (
           <StudentProfileView

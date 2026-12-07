@@ -33,6 +33,12 @@ enum AttendanceState {
   EXCUSED
 }
 
+enum TuitionStatus {
+  UNPAID
+  PAID
+  CANCELLED
+}
+
 // ================= MODELS =================
 
 model User {
@@ -77,6 +83,8 @@ model Student {
   enrollments     Student_Class[]
   
   attendance      AttendanceRecord[]
+
+  tuitionInvoices TuitionInvoice[]
 }
 
 model Class {
@@ -95,6 +103,8 @@ model Class {
   enrollments       Student_Class[]
 
   schedules         Schedule[]
+
+  tuitionInvoices   TuitionInvoice[]
 }
 
 model Student_Class {
@@ -135,4 +145,28 @@ model AttendanceRecord {
   student      Student         @relation(fields: [studentId], references: [studentId])
 
   @@unique([scheduleId, studentId])
+}
+
+model TuitionInvoice {
+  id              Int           @id @default(autoincrement())
+  invoiceCode     String        @unique
+  studentId       String
+  classId         String?
+  title           String
+  semester        String
+  amountVnd       Int
+  amountEth       String
+  dueDate         DateTime
+  status          TuitionStatus @default(UNPAID)
+  txHash          String?       @unique
+  payerWallet     String?
+  contractAddress String?
+  chainId         Int?
+  paidAt          DateTime?
+  notes           String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  student         Student       @relation(fields: [studentId], references: [studentId], onDelete: Cascade)
+  class           Class?        @relation(fields: [classId], references: [classId], onDelete: SetNull)
 }

@@ -6,6 +6,7 @@ const AdminSidebar = ({ activeTab, setActiveTab }) => {
     { id: 'schedules', label: 'Lịch học' },
     { id: 'teachers', label: 'Giáo viên' },
     { id: 'students', label: 'Học sinh' },
+    { id: 'tuition', label: 'Học phí (Blockchain)' },
     { id: 'overview', label: 'Tổng quan' }
   ];
 

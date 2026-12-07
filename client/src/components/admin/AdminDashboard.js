@@ -5,6 +5,7 @@ import ClassManagementView from './ClassManagementView';
 import ScheduleManagementView from './ScheduleManagementView';
 import TeacherManagementView from './TeacherManagementView';
 import StudentManagementView from './StudentManagementView';
+import TuitionManagementView from './TuitionManagementView';
 import OverviewView from './OverviewView';
 
 const AdminDashboard = ({ currentUser }) => {
@@ -32,6 +33,8 @@ const AdminDashboard = ({ currentUser }) => {
         return <TeacherManagementView />;
       case 'students':
         return <StudentManagementView />;
+      case 'tuition':
+        return <TuitionManagementView />;
       case 'overview':
       default:
         return <OverviewView currentUser={currentUser} setActiveTab={handleTabChange} />;

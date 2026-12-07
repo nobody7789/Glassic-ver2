@@ -20,7 +20,7 @@ spec:
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
-                  name: db-secret
+                  name: db-secret-chain
                   key: DATABASE_URL
       containers:
         - name: server
@@ -29,13 +29,19 @@ spec:
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
-                  name: db-secret
+                  name: db-secret-chain
                   key: DATABASE_URL
             - name: JWT_KEY
               valueFrom:
                 secretKeyRef:
                   name: jwt-secret
                   key: JWT_KEY
+            - name: BLOCKCHAIN_RPC_URL
+              value: "https://ethereum-sepolia-rpc.publicnode.com"
+            - name: BLOCKCHAIN_CHAIN_ID
+              value: "11155111"
+            - name: TUITION_CONTRACT_ADDRESS
+              value: "0xC2fFd807976C9B6BC7CBB26973a4b66156A60Ee0"
 ---
 apiVersion: v1
 kind: Service
