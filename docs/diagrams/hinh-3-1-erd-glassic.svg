@@ -1,0 +1,581 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1980 1320" width="1980" height="1320" font-family="'Segoe UI', Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1980" height="1320" fill="#ffffff"/>
+  <rect x="14" y="14" width="1952" height="1292" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="50" y="52" font-size="23" font-weight="700" fill="#0f172a">SƠ ĐỒ QUAN HỆ THỰC THỂ (ERD) — HỆ THỐNG GLASSIC (POSTGRESQL / PRISMA)</text>
+  <text x="1930" y="50" text-anchor="end" font-size="13.5" font-weight="600" fill="#475569">12 Bảng thực thể  •  6 Kiểu liệt kê (Enum)  •  Quan hệ 1:1, 1:N, N:N</text>
+
+  <!-- Relationships (under tables) -->
+  <path d="M 520.0 179.0 L 410.0 179.0" fill="none" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
+<line x1="512.0" y1="185.0" x2="512.0" y2="173.0" stroke="#475569" stroke-width="2"/>
+<line x1="507.0" y1="185.0" x2="507.0" y2="173.0" stroke="#475569" stroke-width="2"/>
+<line x1="421.0" y1="179.0" x2="410.0" y2="172.0" stroke="#475569" stroke-width="2"/>
+<line x1="421.0" y1="179.0" x2="410.0" y2="186.0" stroke="#475569" stroke-width="2"/>
+<circle cx="426.0" cy="179.0" r="3.8" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+<rect x="449.2" y="170.0" width="31.5" height="18" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+<text x="465.0" y="183.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">1:N</text><path d="M 520.0 299.0 L 442.0 299.0 L 442.0 638.0 L 410.0 638.0" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<line x1="512.0" y1="305.0" x2="512.0" y2="293.0" stroke="#1d4ed8" stroke-width="2"/>
+<line x1="507.0" y1="305.0" x2="507.0" y2="293.0" stroke="#1d4ed8" stroke-width="2"/>
+<line x1="418.0" y1="632.0" x2="418.0" y2="644.0" stroke="#1d4ed8" stroke-width="2"/>
+<circle cx="425.0" cy="638.0" r="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+<rect x="426.2" y="361.0" width="31.5" height="18" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1"/>
+<text x="442.0" y="374.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">1:1</text><path d="M 900.0 179.0 L 985.0 179.0 L 985.0 323.0 L 1020.0 323.0" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<line x1="908.0" y1="173.0" x2="908.0" y2="185.0" stroke="#1d4ed8" stroke-width="2"/>
+<line x1="913.0" y1="173.0" x2="913.0" y2="185.0" stroke="#1d4ed8" stroke-width="2"/>
+<line x1="1012.0" y1="329.0" x2="1012.0" y2="317.0" stroke="#1d4ed8" stroke-width="2"/>
+<circle cx="1005.0" cy="323.0" r="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+<rect x="969.2" y="216.0" width="31.5" height="18" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1"/>
+<text x="985.0" y="229.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">1:1</text><path d="M 1400.0 155.0 L 1460.0 155.0 L 1460.0 179.0 L 1520.0 179.0" fill="none" stroke="#0284c7" stroke-width="2" stroke-linejoin="round"/>
+<line x1="1408.0" y1="149.0" x2="1408.0" y2="161.0" stroke="#0284c7" stroke-width="2"/>
+<line x1="1413.0" y1="149.0" x2="1413.0" y2="161.0" stroke="#0284c7" stroke-width="2"/>
+<line x1="1509.0" y1="179.0" x2="1520.0" y2="186.0" stroke="#0284c7" stroke-width="2"/>
+<line x1="1509.0" y1="179.0" x2="1520.0" y2="172.0" stroke="#0284c7" stroke-width="2"/>
+<circle cx="1504.0" cy="179.0" r="3.8" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+<rect x="1444.2" y="141.0" width="31.5" height="18" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1"/>
+<text x="1460.0" y="154.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0284c7">1:N</text><path d="M 770.0 420.0 L 770.0 385.0 L 960.0 385.0 L 960.0 78.0 L 1705.0 78.0 L 1705.0 105.0" fill="none" stroke="#0284c7" stroke-width="2" stroke-linejoin="round"/>
+<line x1="764.0" y1="412.0" x2="776.0" y2="412.0" stroke="#0284c7" stroke-width="2"/>
+<line x1="764.0" y1="407.0" x2="776.0" y2="407.0" stroke="#0284c7" stroke-width="2"/>
+<line x1="1705.0" y1="94.0" x2="1698.0" y2="105.0" stroke="#0284c7" stroke-width="2"/>
+<line x1="1705.0" y1="94.0" x2="1712.0" y2="105.0" stroke="#0284c7" stroke-width="2"/>
+<circle cx="1705.0" cy="89.0" r="3.8" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+<rect x="1166.2" y="69.0" width="187.5" height="18" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1"/>
+<text x="1260.0" y="82.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0284c7">1:N (N:N qua Student_Class)</text><path d="M 410.0 470.0 L 478.0 470.0 L 478.0 614.0 L 520.0 614.0" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"/>
+<line x1="418.0" y1="464.0" x2="418.0" y2="476.0" stroke="#0f766e" stroke-width="2"/>
+<circle cx="425.0" cy="470.0" r="4" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+<line x1="509.0" y1="614.0" x2="520.0" y2="621.0" stroke="#0f766e" stroke-width="2"/>
+<line x1="509.0" y1="614.0" x2="520.0" y2="607.0" stroke="#0f766e" stroke-width="2"/>
+<circle cx="504.0" cy="614.0" r="3.8" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+<rect x="452.5" y="511.0" width="51.0" height="18" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="1"/>
+<text x="478.0" y="524.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">0..1:N</text><path d="M 190.0 660.0 L 190.0 875.0" fill="none" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/>
+<line x1="196.0" y1="668.0" x2="184.0" y2="668.0" stroke="#b45309" stroke-width="2"/>
+<line x1="196.0" y1="673.0" x2="184.0" y2="673.0" stroke="#b45309" stroke-width="2"/>
+<line x1="190.0" y1="864.0" x2="183.0" y2="875.0" stroke="#b45309" stroke-width="2"/>
+<line x1="190.0" y1="864.0" x2="197.0" y2="875.0" stroke="#b45309" stroke-width="2"/>
+<circle cx="190.0" cy="859.0" r="3.8" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+<rect x="174.2" y="761.0" width="31.5" height="18" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1"/>
+<text x="190.0" y="774.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">1:N</text><path d="M 520.0 758.0 L 450.0 758.0 L 450.0 1069.0 L 410.0 1069.0" fill="none" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/>
+<line x1="512.0" y1="764.0" x2="512.0" y2="752.0" stroke="#b45309" stroke-width="2"/>
+<line x1="507.0" y1="764.0" x2="507.0" y2="752.0" stroke="#b45309" stroke-width="2"/>
+<line x1="421.0" y1="1069.0" x2="410.0" y2="1062.0" stroke="#b45309" stroke-width="2"/>
+<line x1="421.0" y1="1069.0" x2="410.0" y2="1076.0" stroke="#b45309" stroke-width="2"/>
+<circle cx="426.0" cy="1069.0" r="3.8" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+<rect x="434.2" y="816.0" width="31.5" height="18" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1"/>
+<text x="450.0" y="829.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">1:N</text><path d="M 410.0 925.0 L 475.0 925.0 L 475.0 1009.0 L 520.0 1009.0" fill="none" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
+<line x1="418.0" y1="919.0" x2="418.0" y2="931.0" stroke="#d97706" stroke-width="2"/>
+<line x1="423.0" y1="919.0" x2="423.0" y2="931.0" stroke="#d97706" stroke-width="2"/>
+<line x1="509.0" y1="1009.0" x2="520.0" y2="1016.0" stroke="#d97706" stroke-width="2"/>
+<line x1="509.0" y1="1009.0" x2="520.0" y2="1002.0" stroke="#d97706" stroke-width="2"/>
+<circle cx="504.0" cy="1009.0" r="3.8" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+<rect x="459.2" y="956.0" width="31.5" height="18" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1"/>
+<text x="475.0" y="969.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706">1:N</text><path d="M 1210.0 345.0 L 1210.0 445.0" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"/>
+<line x1="1216.0" y1="353.0" x2="1204.0" y2="353.0" stroke="#0f766e" stroke-width="2"/>
+<line x1="1216.0" y1="358.0" x2="1204.0" y2="358.0" stroke="#0f766e" stroke-width="2"/>
+<line x1="1210.0" y1="434.0" x2="1203.0" y2="445.0" stroke="#0f766e" stroke-width="2"/>
+<line x1="1210.0" y1="434.0" x2="1217.0" y2="445.0" stroke="#0f766e" stroke-width="2"/>
+<circle cx="1210.0" cy="429.0" r="3.8" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+<rect x="1194.2" y="381.0" width="31.5" height="18" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="1"/>
+<text x="1210.0" y="394.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">1:N</text><path d="M 900.0 470.0 L 960.0 470.0 L 960.0 543.0 L 1020.0 543.0" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"/>
+<line x1="908.0" y1="464.0" x2="908.0" y2="476.0" stroke="#0f766e" stroke-width="2"/>
+<line x1="913.0" y1="464.0" x2="913.0" y2="476.0" stroke="#0f766e" stroke-width="2"/>
+<line x1="1009.0" y1="543.0" x2="1020.0" y2="550.0" stroke="#0f766e" stroke-width="2"/>
+<line x1="1009.0" y1="543.0" x2="1020.0" y2="536.0" stroke="#0f766e" stroke-width="2"/>
+<circle cx="1004.0" cy="543.0" r="3.8" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+<rect x="944.2" y="486.0" width="31.5" height="18" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="1"/>
+<text x="960.0" y="499.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">1:N</text><path d="M 1400.0 251.0 L 1460.0 251.0 L 1460.0 433.0 L 1520.0 433.0" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"/>
+<line x1="1408.0" y1="245.0" x2="1408.0" y2="257.0" stroke="#7c3aed" stroke-width="2"/>
+<line x1="1413.0" y1="245.0" x2="1413.0" y2="257.0" stroke="#7c3aed" stroke-width="2"/>
+<line x1="1509.0" y1="433.0" x2="1520.0" y2="440.0" stroke="#7c3aed" stroke-width="2"/>
+<line x1="1509.0" y1="433.0" x2="1520.0" y2="426.0" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="1504.0" cy="433.0" r="3.8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+<rect x="1444.2" y="306.0" width="31.5" height="18" rx="4" fill="#ffffff" stroke="#7c3aed" stroke-width="1"/>
+<text x="1460.0" y="319.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3aed">1:N</text><path d="M 810.0 780.0 L 810.0 835.0 L 1460.0 835.0 L 1460.0 457.0 L 1520.0 457.0" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<line x1="816.0" y1="788.0" x2="804.0" y2="788.0" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="810.0" cy="795.0" r="4" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+<line x1="1509.0" y1="457.0" x2="1520.0" y2="464.0" stroke="#7c3aed" stroke-width="2"/>
+<line x1="1509.0" y1="457.0" x2="1520.0" y2="450.0" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="1504.0" cy="457.0" r="3.8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+<rect x="1182.0" y="826.0" width="116.0" height="18" rx="4" fill="#ffffff" stroke="#7c3aed" stroke-width="1"/>
+<text x="1240.0" y="839.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3aed">0..1:N (SetNull)</text><path d="M 750.0 780.0 L 750.0 875.0 L 960.0 875.0 L 960.0 984.0 L 1020.0 984.0" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"/>
+<line x1="756.0" y1="788.0" x2="744.0" y2="788.0" stroke="#0f766e" stroke-width="2"/>
+<line x1="756.0" y1="793.0" x2="744.0" y2="793.0" stroke="#0f766e" stroke-width="2"/>
+<line x1="1009.0" y1="984.0" x2="1020.0" y2="991.0" stroke="#0f766e" stroke-width="2"/>
+<line x1="1009.0" y1="984.0" x2="1020.0" y2="977.0" stroke="#0f766e" stroke-width="2"/>
+<circle cx="1004.0" cy="984.0" r="3.8" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+<rect x="944.2" y="906.0" width="31.5" height="18" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="1"/>
+<text x="960.0" y="919.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">1:N</text><path d="M 1400.0 960.0 L 1460.0 960.0 L 1460.0 984.0 L 1520.0 984.0" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"/>
+<line x1="1408.0" y1="954.0" x2="1408.0" y2="966.0" stroke="#0f766e" stroke-width="2"/>
+<line x1="1413.0" y1="954.0" x2="1413.0" y2="966.0" stroke="#0f766e" stroke-width="2"/>
+<line x1="1509.0" y1="984.0" x2="1520.0" y2="991.0" stroke="#0f766e" stroke-width="2"/>
+<line x1="1509.0" y1="984.0" x2="1520.0" y2="977.0" stroke="#0f766e" stroke-width="2"/>
+<circle cx="1504.0" cy="984.0" r="3.8" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+<rect x="1444.2" y="946.0" width="31.5" height="18" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="1"/>
+<text x="1460.0" y="959.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">1:N</text><path d="M 1310.0 345.0 L 1310.0 385.0 L 1490.0 385.0 L 1490.0 290.0 L 1932.0 290.0 L 1932.0 1008.0 L 1890.0 1008.0" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+<line x1="1316.0" y1="353.0" x2="1304.0" y2="353.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="1316.0" y1="358.0" x2="1304.0" y2="358.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="1901.0" y1="1008.0" x2="1890.0" y2="1001.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="1901.0" y1="1008.0" x2="1890.0" y2="1015.0" stroke="#2563eb" stroke-width="2"/>
+<circle cx="1906.0" cy="1008.0" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="1916.2" y="751.0" width="31.5" height="18" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+<text x="1932.0" y="764.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563eb">1:N</text><path d="M 1020.0 299.0 L 935.0 299.0 L 935.0 1033.0 L 900.0 1033.0" fill="none" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
+<line x1="1012.0" y1="305.0" x2="1012.0" y2="293.0" stroke="#d97706" stroke-width="2"/>
+<line x1="1007.0" y1="305.0" x2="1007.0" y2="293.0" stroke="#d97706" stroke-width="2"/>
+<line x1="911.0" y1="1033.0" x2="900.0" y2="1026.0" stroke="#d97706" stroke-width="2"/>
+<line x1="911.0" y1="1033.0" x2="900.0" y2="1040.0" stroke="#d97706" stroke-width="2"/>
+<circle cx="916.0" cy="1033.0" r="3.8" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+<rect x="919.2" y="731.0" width="31.5" height="18" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1"/>
+<text x="935.0" y="744.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706">1:N</text>
+
+  <!-- Tables -->
+  <g filter="url(#shadow)">
+  <rect x="50" y="105" width="360" height="240" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+  <path d="M 50 113 Q 50 105 58 105 L 402 105 Q 410 105 410 113 L 410 143 L 50 143 Z" fill="#1e293b"/>
+  <text x="64" y="129" font-size="14.5" font-weight="700" fill="#ffffff">PasswordResetOtp</text>
+  <rect x="358.0" y="114" width="42.0" height="20" rx="10" fill="rgba(255,255,255,0.22)"/>
+  <text x="379.0" y="128" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Auth</text>
+  <rect x="60" y="147" width="26" height="16" rx="3" fill="#fef3c7"/>
+  <text x="73.0" y="158.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">PK</text>
+  <text x="112" y="159" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">id</text>
+  <text x="398" y="159" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Int</text>
+  <rect x="51" y="167" width="358" height="24" fill="#f8fafc"/>
+  <rect x="60" y="171" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="73.0" y="182.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">FK</text>
+  <text x="112" y="183" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">userId</text>
+  <text x="398" y="183" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <text x="112" y="207" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">email</text>
+  <text x="398" y="207" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="51" y="215" width="358" height="24" fill="#f8fafc"/>
+  <text x="112" y="231" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">otpHash</text>
+  <text x="398" y="231" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <text x="112" y="255" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">attempts</text>
+  <text x="398" y="255" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Int</text>
+  <rect x="51" y="263" width="358" height="24" fill="#f8fafc"/>
+  <text x="112" y="279" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">expiresAt</text>
+  <text x="398" y="279" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">DateTime</text>
+  <text x="112" y="303" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">usedAt</text>
+  <text x="398" y="303" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">DateTime?</text>
+  <rect x="51" y="311" width="358" height="24" fill="#f8fafc"/>
+  <text x="112" y="327" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">createdAt</text>
+  <text x="398" y="327" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">DateTime</text>
+</g><g filter="url(#shadow)">
+  <rect x="520" y="105" width="380" height="240" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+  <path d="M 520 113 Q 520 105 528 105 L 892 105 Q 900 105 900 113 L 900 143 L 520 143 Z" fill="#1e293b"/>
+  <text x="534" y="129" font-size="14.5" font-weight="700" fill="#ffffff">User</text>
+  <rect x="848.0" y="114" width="42.0" height="20" rx="10" fill="rgba(255,255,255,0.22)"/>
+  <text x="869.0" y="128" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Auth</text>
+  <rect x="530" y="147" width="26" height="16" rx="3" fill="#fef3c7"/>
+  <text x="543.0" y="158.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">PK</text>
+  <text x="582" y="159" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">id</text>
+  <text x="888" y="159" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Int</text>
+  <rect x="521" y="167" width="378" height="24" fill="#f8fafc"/>
+  <rect x="530" y="171" width="26" height="16" rx="3" fill="#e0e7ff"/>
+  <text x="543.0" y="182.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730a3">UQ</text>
+  <text x="582" y="183" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">userId</text>
+  <text x="888" y="183" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="530" y="195" width="26" height="16" rx="3" fill="#e0e7ff"/>
+  <text x="543.0" y="206.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730a3">UQ</text>
+  <text x="582" y="207" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">username</text>
+  <text x="888" y="207" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="521" y="215" width="378" height="24" fill="#f8fafc"/>
+  <rect x="530" y="219" width="26" height="16" rx="3" fill="#e0e7ff"/>
+  <text x="543.0" y="230.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730a3">UQ</text>
+  <text x="582" y="231" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">email</text>
+  <text x="888" y="231" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String?</text>
+  <text x="582" y="255" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">password</text>
+  <text x="888" y="255" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String?</text>
+  <rect x="521" y="263" width="378" height="24" fill="#f8fafc"/>
+  <rect x="530" y="267" width="26" height="16" rx="3" fill="#e0e7ff"/>
+  <text x="543.0" y="278.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730a3">UQ</text>
+  <text x="582" y="279" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">googleId</text>
+  <text x="888" y="279" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String?</text>
+  <rect x="530" y="291" width="26" height="16" rx="3" fill="#f3e8ff"/>
+  <text x="543.0" y="302.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6b21a8">EN</text>
+  <text x="582" y="303" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">role</text>
+  <text x="888" y="303" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Role</text>
+  <rect x="521" y="311" width="378" height="24" fill="#f8fafc"/>
+  <text x="582" y="327" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">createdAt</text>
+  <text x="888" y="327" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">DateTime</text>
+</g><g filter="url(#shadow)">
+  <rect x="1020" y="105" width="380" height="240" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.6"/>
+  <path d="M 1020 113 Q 1020 105 1028 105 L 1392 105 Q 1400 105 1400 113 L 1400 143 L 1020 143 Z" fill="#1d4ed8"/>
+  <text x="1034" y="129" font-size="14.5" font-weight="700" fill="#ffffff">Student</text>
+  <rect x="1341.5" y="114" width="48.5" height="20" rx="10" fill="rgba(255,255,255,0.22)"/>
+  <text x="1365.75" y="128" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Actor</text>
+  <rect x="1030" y="147" width="26" height="16" rx="3" fill="#fef3c7"/>
+  <text x="1043.0" y="158.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">PK</text>
+  <text x="1082" y="159" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">studentId</text>
+  <text x="1388" y="159" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="1021" y="167" width="378" height="24" fill="#f8fafc"/>
+  <text x="1082" y="183" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">studentName</text>
+  <text x="1388" y="183" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <text x="1082" y="207" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">dateOfBirth</text>
+  <text x="1388" y="207" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="1021" y="215" width="378" height="24" fill="#f8fafc"/>
+  <text x="1082" y="231" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">phoneNumber</text>
+  <text x="1388" y="231" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <text x="1082" y="255" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">email</text>
+  <text x="1388" y="255" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="1021" y="263" width="378" height="24" fill="#f8fafc"/>
+  <text x="1082" y="279" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">gender</text>
+  <text x="1388" y="279" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <text x="1082" y="303" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">address</text>
+  <text x="1388" y="303" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="1021" y="311" width="378" height="24" fill="#f8fafc"/>
+  <rect x="1030" y="315" width="44" height="16" rx="3" fill="#dbeafe"/>
+  <text x="1052.0" y="326.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">FK/UQ</text>
+  <text x="1082" y="327" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">userId</text>
+  <text x="1388" y="327" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+</g><g filter="url(#shadow)">
+  <rect x="1520" y="105" width="370" height="168" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+  <path d="M 1520 113 Q 1520 105 1528 105 L 1882 105 Q 1890 105 1890 113 L 1890 143 L 1520 143 Z" fill="#0369a1"/>
+  <text x="1534" y="129" font-size="14.5" font-weight="700" fill="#ffffff">Student_Class</text>
+  <rect x="1786.0" y="114" width="94.0" height="20" rx="10" fill="rgba(255,255,255,0.22)"/>
+  <text x="1833.0" y="128" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">N:N Junction</text>
+  <rect x="1530" y="147" width="26" height="16" rx="3" fill="#fef3c7"/>
+  <text x="1543.0" y="158.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">PK</text>
+  <text x="1582" y="159" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">id</text>
+  <text x="1878" y="159" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Int</text>
+  <rect x="1521" y="167" width="368" height="24" fill="#f8fafc"/>
+  <rect x="1530" y="171" width="44" height="16" rx="3" fill="#dbeafe"/>
+  <text x="1552.0" y="182.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">FK/UQ</text>
+  <text x="1582" y="183" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">studentId</text>
+  <text x="1878" y="183" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="1530" y="195" width="44" height="16" rx="3" fill="#dbeafe"/>
+  <text x="1552.0" y="206.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">FK/UQ</text>
+  <text x="1582" y="207" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">classId</text>
+  <text x="1878" y="207" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="1521" y="215" width="368" height="24" fill="#f8fafc"/>
+  <text x="1582" y="231" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">joinDate</text>
+  <text x="1878" y="231" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">DateTime</text>
+  <rect x="1530" y="243" width="26" height="16" rx="3" fill="#f3e8ff"/>
+  <text x="1543.0" y="254.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6b21a8">EN</text>
+  <text x="1582" y="255" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">status</text>
+  <text x="1878" y="255" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">EnrollmentStatus</text>
+</g><g filter="url(#shadow)">
+  <rect x="50" y="420" width="360" height="240" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.6"/>
+  <path d="M 50 428 Q 50 420 58 420 L 402 420 Q 410 420 410 428 L 410 458 L 50 458 Z" fill="#1d4ed8"/>
+  <text x="64" y="444" font-size="14.5" font-weight="700" fill="#ffffff">Teacher</text>
+  <rect x="351.5" y="429" width="48.5" height="20" rx="10" fill="rgba(255,255,255,0.22)"/>
+  <text x="375.75" y="443" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Actor</text>
+  <rect x="60" y="462" width="26" height="16" rx="3" fill="#fef3c7"/>
+  <text x="73.0" y="473.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">PK</text>
+  <text x="112" y="474" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">teacherId</text>
+  <text x="398" y="474" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="51" y="482" width="358" height="24" fill="#f8fafc"/>
+  <text x="112" y="498" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">teacherName</text>
+  <text x="398" y="498" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <text x="112" y="522" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">dateOfBirth</text>
+  <text x="398" y="522" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="51" y="530" width="358" height="24" fill="#f8fafc"/>
+  <text x="112" y="546" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">phoneNumber</text>
+  <text x="398" y="546" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <text x="112" y="570" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">email</text>
+  <text x="398" y="570" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="51" y="578" width="358" height="24" fill="#f8fafc"/>
+  <text x="112" y="594" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">gender</text>
+  <text x="398" y="594" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <text x="112" y="618" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">address</text>
+  <text x="398" y="618" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="51" y="626" width="358" height="24" fill="#f8fafc"/>
+  <rect x="60" y="630" width="44" height="16" rx="3" fill="#dbeafe"/>
+  <text x="82.0" y="641.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">FK/UQ</text>
+  <text x="112" y="642" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">userId</text>
+  <text x="398" y="642" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+</g><g filter="url(#shadow)">
+  <rect x="520" y="420" width="380" height="360" rx="8" fill="#ffffff" stroke="#14b8a6" stroke-width="1.6"/>
+  <path d="M 520 428 Q 520 420 528 420 L 892 420 Q 900 420 900 428 L 900 458 L 520 458 Z" fill="#0f766e"/>
+  <text x="534" y="444" font-size="14.5" font-weight="700" fill="#ffffff">Class</text>
+  <rect x="848.0" y="429" width="42.0" height="20" rx="10" fill="rgba(255,255,255,0.22)"/>
+  <text x="869.0" y="443" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Core</text>
+  <rect x="530" y="462" width="26" height="16" rx="3" fill="#fef3c7"/>
+  <text x="543.0" y="473.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">PK</text>
+  <text x="582" y="474" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">classId</text>
+  <text x="888" y="474" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="521" y="482" width="378" height="24" fill="#f8fafc"/>
+  <text x="582" y="498" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">className</text>
+  <text x="888" y="498" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <text x="582" y="522" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">grade</text>
+  <text x="888" y="522" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="521" y="530" width="378" height="24" fill="#f8fafc"/>
+  <text x="582" y="546" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">maxStudents</text>
+  <text x="888" y="546" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Int</text>
+  <rect x="530" y="558" width="26" height="16" rx="3" fill="#f3e8ff"/>
+  <text x="543.0" y="569.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6b21a8">EN</text>
+  <text x="582" y="570" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">status</text>
+  <text x="888" y="570" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">ClassStatus</text>
+  <rect x="521" y="578" width="378" height="24" fill="#f8fafc"/>
+  <text x="582" y="594" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">startDate / endDate</text>
+  <text x="888" y="594" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">DateTime?</text>
+  <rect x="530" y="606" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="543.0" y="617.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">FK</text>
+  <text x="582" y="618" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">homeroomTeacherId</text>
+  <text x="888" y="618" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String?</text>
+  <rect x="521" y="626" width="378" height="24" fill="#f8fafc"/>
+  <text x="582" y="642" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">attendanceWeight</text>
+  <text x="888" y="642" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Float</text>
+  <text x="582" y="666" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">componentWeight</text>
+  <text x="888" y="666" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Float</text>
+  <rect x="521" y="674" width="378" height="24" fill="#f8fafc"/>
+  <text x="582" y="690" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">midtermWeight</text>
+  <text x="888" y="690" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Float</text>
+  <text x="582" y="714" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">finalWeight</text>
+  <text x="888" y="714" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Float</text>
+  <rect x="521" y="722" width="378" height="24" fill="#f8fafc"/>
+  <text x="582" y="738" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">isGradeLocked</text>
+  <text x="888" y="738" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Boolean</text>
+  <text x="582" y="762" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">createdAt</text>
+  <text x="888" y="762" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">DateTime</text>
+</g><g filter="url(#shadow)">
+  <rect x="1020" y="445" width="380" height="312" rx="8" fill="#ffffff" stroke="#14b8a6" stroke-width="1.6"/>
+  <path d="M 1020 453 Q 1020 445 1028 445 L 1392 445 Q 1400 445 1400 453 L 1400 483 L 1020 483 Z" fill="#0f766e"/>
+  <text x="1034" y="469" font-size="14.5" font-weight="700" fill="#ffffff">Grade</text>
+  <rect x="1322.0" y="454" width="68.0" height="20" rx="10" fill="rgba(255,255,255,0.22)"/>
+  <text x="1356.0" y="468" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Academic</text>
+  <rect x="1030" y="487" width="26" height="16" rx="3" fill="#fef3c7"/>
+  <text x="1043.0" y="498.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">PK</text>
+  <text x="1082" y="499" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">id</text>
+  <text x="1388" y="499" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Int</text>
+  <rect x="1021" y="507" width="378" height="24" fill="#f8fafc"/>
+  <rect x="1030" y="511" width="44" height="16" rx="3" fill="#dbeafe"/>
+  <text x="1052.0" y="522.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">FK/UQ</text>
+  <text x="1082" y="523" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">studentId</text>
+  <text x="1388" y="523" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="1030" y="535" width="44" height="16" rx="3" fill="#dbeafe"/>
+  <text x="1052.0" y="546.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">FK/UQ</text>
+  <text x="1082" y="547" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">classId</text>
+  <text x="1388" y="547" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="1021" y="555" width="378" height="24" fill="#f8fafc"/>
+  <text x="1082" y="571" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">attendanceScore</text>
+  <text x="1388" y="571" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Float?</text>
+  <text x="1082" y="595" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">componentScore</text>
+  <text x="1388" y="595" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Float?</text>
+  <rect x="1021" y="603" width="378" height="24" fill="#f8fafc"/>
+  <text x="1082" y="619" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">midtermScore</text>
+  <text x="1388" y="619" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Float?</text>
+  <text x="1082" y="643" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">finalScore</text>
+  <text x="1388" y="643" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Float?</text>
+  <rect x="1021" y="651" width="378" height="24" fill="#f8fafc"/>
+  <text x="1082" y="667" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">averageScore</text>
+  <text x="1388" y="667" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Float?</text>
+  <text x="1082" y="691" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">classification</text>
+  <text x="1388" y="691" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String?</text>
+  <rect x="1021" y="699" width="378" height="24" fill="#f8fafc"/>
+  <text x="1082" y="715" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">comment</text>
+  <text x="1388" y="715" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String?</text>
+  <text x="1082" y="739" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">updatedAt</text>
+  <text x="1388" y="739" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">DateTime</text>
+</g><g filter="url(#shadow)">
+  <rect x="1520" y="335" width="385" height="408" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.6"/>
+  <path d="M 1520 343 Q 1520 335 1528 335 L 1897 335 Q 1905 335 1905 343 L 1905 373 L 1520 373 Z" fill="#6d28d9"/>
+  <text x="1534" y="359" font-size="14.5" font-weight="700" fill="#ffffff">TuitionInvoice</text>
+  <rect x="1768.5" y="344" width="126.5" height="20" rx="10" fill="rgba(255,255,255,0.22)"/>
+  <text x="1831.75" y="358" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Blockchain Bridge</text>
+  <rect x="1530" y="377" width="26" height="16" rx="3" fill="#fef3c7"/>
+  <text x="1543.0" y="388.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">PK</text>
+  <text x="1582" y="389" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">id</text>
+  <text x="1893" y="389" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Int</text>
+  <rect x="1521" y="397" width="383" height="24" fill="#f8fafc"/>
+  <rect x="1530" y="401" width="26" height="16" rx="3" fill="#e0e7ff"/>
+  <text x="1543.0" y="412.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730a3">UQ</text>
+  <text x="1582" y="413" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">invoiceCode</text>
+  <text x="1893" y="413" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="1530" y="425" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="1543.0" y="436.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">FK</text>
+  <text x="1582" y="437" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">studentId</text>
+  <text x="1893" y="437" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="1521" y="445" width="383" height="24" fill="#f8fafc"/>
+  <rect x="1530" y="449" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="1543.0" y="460.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">FK</text>
+  <text x="1582" y="461" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">classId</text>
+  <text x="1893" y="461" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String?</text>
+  <text x="1582" y="485" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">title / semester</text>
+  <text x="1893" y="485" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="1521" y="493" width="383" height="24" fill="#f8fafc"/>
+  <text x="1582" y="509" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">amountVnd / Eth</text>
+  <text x="1893" y="509" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Int / String</text>
+  <text x="1582" y="533" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">dueDate</text>
+  <text x="1893" y="533" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">DateTime</text>
+  <rect x="1521" y="541" width="383" height="24" fill="#f8fafc"/>
+  <rect x="1530" y="545" width="26" height="16" rx="3" fill="#f3e8ff"/>
+  <text x="1543.0" y="556.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6b21a8">EN</text>
+  <text x="1582" y="557" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">status</text>
+  <text x="1893" y="557" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">TuitionStatus</text>
+  <rect x="1530" y="569" width="26" height="16" rx="3" fill="#e0e7ff"/>
+  <text x="1543.0" y="580.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730a3">UQ</text>
+  <text x="1582" y="581" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">txHash</text>
+  <text x="1893" y="581" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String?</text>
+  <rect x="1521" y="589" width="383" height="24" fill="#f8fafc"/>
+  <text x="1582" y="605" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">payerWallet</text>
+  <text x="1893" y="605" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String?</text>
+  <text x="1582" y="629" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">contractAddress</text>
+  <text x="1893" y="629" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String?</text>
+  <rect x="1521" y="637" width="383" height="24" fill="#f8fafc"/>
+  <text x="1582" y="653" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">chainId</text>
+  <text x="1893" y="653" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Int?</text>
+  <text x="1582" y="677" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">paidAt</text>
+  <text x="1893" y="677" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">DateTime?</text>
+  <rect x="1521" y="685" width="383" height="24" fill="#f8fafc"/>
+  <text x="1582" y="701" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">notes</text>
+  <text x="1893" y="701" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String?</text>
+  <text x="1582" y="725" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">createdAt / updatedAt</text>
+  <text x="1893" y="725" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">DateTime</text>
+</g><g filter="url(#shadow)">
+  <rect x="50" y="875" width="360" height="264" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.6"/>
+  <path d="M 50 883 Q 50 875 58 875 L 402 875 Q 410 875 410 883 L 410 913 L 50 913 Z" fill="#b45309"/>
+  <text x="64" y="899" font-size="14.5" font-weight="700" fill="#ffffff">Post</text>
+  <rect x="338.5" y="884" width="61.5" height="20" rx="10" fill="rgba(255,255,255,0.22)"/>
+  <text x="369.25" y="898" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Content</text>
+  <rect x="60" y="917" width="26" height="16" rx="3" fill="#fef3c7"/>
+  <text x="73.0" y="928.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">PK</text>
+  <text x="112" y="929" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">id</text>
+  <text x="398" y="929" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Int</text>
+  <rect x="51" y="937" width="358" height="24" fill="#f8fafc"/>
+  <text x="112" y="953" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">title</text>
+  <text x="398" y="953" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <text x="112" y="977" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">content</text>
+  <text x="398" y="977" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="51" y="985" width="358" height="24" fill="#f8fafc"/>
+  <rect x="60" y="989" width="26" height="16" rx="3" fill="#f3e8ff"/>
+  <text x="73.0" y="1000.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6b21a8">EN</text>
+  <text x="112" y="1001" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">category</text>
+  <text x="398" y="1001" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">PostCategory</text>
+  <text x="112" y="1025" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">attachmentUrl</text>
+  <text x="398" y="1025" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String?</text>
+  <rect x="51" y="1033" width="358" height="24" fill="#f8fafc"/>
+  <text x="112" y="1049" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">isPinned</text>
+  <text x="398" y="1049" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Boolean</text>
+  <rect x="60" y="1061" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="73.0" y="1072.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">FK</text>
+  <text x="112" y="1073" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">classId</text>
+  <text x="398" y="1073" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="51" y="1081" width="358" height="24" fill="#f8fafc"/>
+  <rect x="60" y="1085" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="73.0" y="1096.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">FK</text>
+  <text x="112" y="1097" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">teacherId</text>
+  <text x="398" y="1097" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <text x="112" y="1121" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">createdAt / updatedAt</text>
+  <text x="398" y="1121" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">DateTime</text>
+</g><g filter="url(#shadow)">
+  <rect x="520" y="935" width="380" height="168" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.6"/>
+  <path d="M 520 943 Q 520 935 528 935 L 892 935 Q 900 935 900 943 L 900 973 L 520 973 Z" fill="#b45309"/>
+  <text x="534" y="959" font-size="14.5" font-weight="700" fill="#ffffff">PostClick</text>
+  <rect x="815.5" y="944" width="74.5" height="20" rx="10" fill="rgba(255,255,255,0.22)"/>
+  <text x="852.75" y="958" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Analytics</text>
+  <rect x="530" y="977" width="26" height="16" rx="3" fill="#fef3c7"/>
+  <text x="543.0" y="988.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">PK</text>
+  <text x="582" y="989" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">id</text>
+  <text x="888" y="989" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Int</text>
+  <rect x="521" y="997" width="378" height="24" fill="#f8fafc"/>
+  <rect x="530" y="1001" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="543.0" y="1012.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">FK</text>
+  <text x="582" y="1013" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">postId</text>
+  <text x="888" y="1013" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Int</text>
+  <rect x="530" y="1025" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="543.0" y="1036.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">FK</text>
+  <text x="582" y="1037" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">studentId</text>
+  <text x="888" y="1037" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="521" y="1045" width="378" height="24" fill="#f8fafc"/>
+  <text x="582" y="1061" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">actionType</text>
+  <text x="888" y="1061" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <text x="582" y="1085" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">createdAt</text>
+  <text x="888" y="1085" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">DateTime</text>
+</g><g filter="url(#shadow)">
+  <rect x="1020" y="910" width="380" height="192" rx="8" fill="#ffffff" stroke="#14b8a6" stroke-width="1.6"/>
+  <path d="M 1020 918 Q 1020 910 1028 910 L 1392 910 Q 1400 910 1400 918 L 1400 948 L 1020 948 Z" fill="#0f766e"/>
+  <text x="1034" y="934" font-size="14.5" font-weight="700" fill="#ffffff">Schedule</text>
+  <rect x="1322.0" y="919" width="68.0" height="20" rx="10" fill="rgba(255,255,255,0.22)"/>
+  <text x="1356.0" y="933" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Schedule</text>
+  <rect x="1030" y="952" width="26" height="16" rx="3" fill="#fef3c7"/>
+  <text x="1043.0" y="963.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">PK</text>
+  <text x="1082" y="964" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">scheduleId</text>
+  <text x="1388" y="964" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Int</text>
+  <rect x="1021" y="972" width="378" height="24" fill="#f8fafc"/>
+  <rect x="1030" y="976" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="1043.0" y="987.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">FK</text>
+  <text x="1082" y="988" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">classId</text>
+  <text x="1388" y="988" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <text x="1082" y="1012" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">lessonTopic</text>
+  <text x="1388" y="1012" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String?</text>
+  <rect x="1021" y="1020" width="378" height="24" fill="#f8fafc"/>
+  <text x="1082" y="1036" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">room</text>
+  <text x="1388" y="1036" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String?</text>
+  <text x="1082" y="1060" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">startTime</text>
+  <text x="1388" y="1060" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">DateTime</text>
+  <rect x="1021" y="1068" width="378" height="24" fill="#f8fafc"/>
+  <text x="1082" y="1084" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">endTime</text>
+  <text x="1388" y="1084" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">DateTime</text>
+</g><g filter="url(#shadow)">
+  <rect x="1520" y="910" width="370" height="192" rx="8" fill="#ffffff" stroke="#14b8a6" stroke-width="1.6"/>
+  <path d="M 1520 918 Q 1520 910 1528 910 L 1882 910 Q 1890 910 1890 918 L 1890 948 L 1520 948 Z" fill="#0f766e"/>
+  <text x="1534" y="934" font-size="14.5" font-weight="700" fill="#ffffff">AttendanceRecord</text>
+  <rect x="1799.0" y="919" width="81.0" height="20" rx="10" fill="rgba(255,255,255,0.22)"/>
+  <text x="1839.5" y="933" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Attendance</text>
+  <rect x="1530" y="952" width="26" height="16" rx="3" fill="#fef3c7"/>
+  <text x="1543.0" y="963.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">PK</text>
+  <text x="1582" y="964" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">id</text>
+  <text x="1878" y="964" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Int</text>
+  <rect x="1521" y="972" width="368" height="24" fill="#f8fafc"/>
+  <rect x="1530" y="976" width="44" height="16" rx="3" fill="#dbeafe"/>
+  <text x="1552.0" y="987.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">FK/UQ</text>
+  <text x="1582" y="988" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">scheduleId</text>
+  <text x="1878" y="988" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">Int</text>
+  <rect x="1530" y="1000" width="44" height="16" rx="3" fill="#dbeafe"/>
+  <text x="1552.0" y="1011.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">FK/UQ</text>
+  <text x="1582" y="1012" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">studentId</text>
+  <text x="1878" y="1012" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String</text>
+  <rect x="1521" y="1020" width="368" height="24" fill="#f8fafc"/>
+  <rect x="1530" y="1024" width="26" height="16" rx="3" fill="#f3e8ff"/>
+  <text x="1543.0" y="1035.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6b21a8">EN</text>
+  <text x="1582" y="1036" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">status</text>
+  <text x="1878" y="1036" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">AttendanceState</text>
+  <text x="1582" y="1060" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">notes</text>
+  <text x="1878" y="1060" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">String?</text>
+  <rect x="1521" y="1068" width="368" height="24" fill="#f8fafc"/>
+  <text x="1582" y="1084" font-family="'Consolas', monospace" font-size="12" font-weight="500" fill="#0f172a">recordedAt</text>
+  <text x="1878" y="1084" text-anchor="end" font-family="'Consolas', monospace" font-size="11" fill="#64748b">DateTime</text>
+</g>
+
+  <!-- Footer: Legend & 6 Enums -->
+  <rect x="50" y="1165" width="1880" height="118" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- Legend row -->
+  <text x="72" y="1194" font-size="13" font-weight="700" fill="#0f172a">CHÚ THÍCH KÝ HIỆU:</text>
+  <rect x="225" y="1180" width="28" height="18" rx="3" fill="#fef3c7"/><text x="239" y="1193" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">PK</text>
+  <text x="260" y="1194" font-size="12" fill="#334155">Khóa chính</text>
+
+  <rect x="345" y="1180" width="28" height="18" rx="3" fill="#dbeafe"/><text x="359" y="1193" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">FK</text>
+  <text x="380" y="1194" font-size="12" fill="#334155">Khóa ngoại</text>
+
+  <rect x="465" y="1180" width="28" height="18" rx="3" fill="#e0e7ff"/><text x="479" y="1193" text-anchor="middle" font-size="10" font-weight="700" fill="#3730a3">UQ</text>
+  <text x="500" y="1194" font-size="12" fill="#334155">Duy nhất (Unique)</text>
+
+  <rect x="625" y="1180" width="28" height="18" rx="3" fill="#f3e8ff"/><text x="639" y="1193" text-anchor="middle" font-size="10" font-weight="700" fill="#6b21a8">EN</text>
+  <text x="660" y="1194" font-size="12" fill="#334155">Kiểu liệt kê (Enum)</text>
+
+  <!-- Domain colors -->
+  <circle cx="835" cy="1189" r="6" fill="#1e293b"/><text x="847" y="1194" font-size="12" fill="#334155">Xác thực (Auth)</text>
+  <circle cx="965" cy="1189" r="6" fill="#1d4ed8"/><text x="977" y="1194" font-size="12" fill="#334155">Người dùng (Actors)</text>
+  <circle cx="1125" cy="1189" r="6" fill="#0f766e"/><text x="1137" y="1194" font-size="12" fill="#334155">Đào tạo (Academic)</text>
+  <circle cx="1275" cy="1189" r="6" fill="#0369a1"/><text x="1287" y="1194" font-size="12" fill="#334155">Trung gian N:N</text>
+  <circle cx="1405" cy="1189" r="6" fill="#b45309"/><text x="1417" y="1194" font-size="12" fill="#334155">Bài đăng &amp; Tương tác</text>
+  <circle cx="1575" cy="1189" r="6" fill="#6d28d9"/><text x="1587" y="1194" font-size="12" fill="#334155">Học phí &amp; Blockchain</text>
+
+  <line x1="72" y1="1210" x2="1908" y2="1210" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- 6 Enums row -->
+  <text x="72" y="1236" font-size="12.5" font-weight="700" fill="#0f172a">6 ENUMS:</text>
+  <text x="150" y="1236" font-family="'Consolas', monospace" font-size="11.5" fill="#334155"><tspan font-weight="700" fill="#6b21a8">Role:</tspan> SUPER_ADMIN | ADMIN | TEACHER | STUDENT</text>
+  <text x="640" y="1236" font-family="'Consolas', monospace" font-size="11.5" fill="#334155"><tspan font-weight="700" fill="#6b21a8">ClassStatus:</tspan> ACTIVE | COMPLETED | ARCHIVED</text>
+  <text x="1120" y="1236" font-family="'Consolas', monospace" font-size="11.5" fill="#334155"><tspan font-weight="700" fill="#6b21a8">EnrollmentStatus:</tspan> ACTIVE | TRANSFERRED | COMPLETED | DROPPED</text>
+
+  <text x="150" y="1262" font-family="'Consolas', monospace" font-size="11.5" fill="#334155"><tspan font-weight="700" fill="#6b21a8">AttendanceState:</tspan> PRESENT | ABSENT | EXCUSED</text>
+  <text x="640" y="1262" font-family="'Consolas', monospace" font-size="11.5" fill="#334155"><tspan font-weight="700" fill="#6b21a8">PostCategory:</tspan> ANNOUNCEMENT | MATERIAL | ASSIGNMENT</text>
+  <text x="1120" y="1262" font-family="'Consolas', monospace" font-size="11.5" fill="#334155"><tspan font-weight="700" fill="#6b21a8">TuitionStatus:</tspan> UNPAID | PAID | CANCELLED</text>
+</svg>

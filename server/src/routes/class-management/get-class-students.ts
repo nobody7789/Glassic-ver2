@@ -3,6 +3,7 @@ import type { Request, Response } from "express";
 import { NotFoundError, NotAuthorizedError } from "@xen-tickets/common";
 import { EnrollmentStatus } from "@prisma/client";
 import { prisma } from "../../service/prisma.js";
+import { isAdminRole } from "../../middlewares/require-super-admin.js";
 import { getParam } from "./helpers.js";
 
 const router = express.Router();
@@ -30,13 +31,13 @@ router.get("/api/users/classes/:classId/students", async (req: Request, res: Res
             where: {
                 classId,
                 student: { userId: user.userId },
-                status: EnrollmentStatus.ACTIVE
+                status: { in: [EnrollmentStatus.ACTIVE, EnrollmentStatus.COMPLETED] }
             }
         });
         isEnrolledStudent = !!studentEnrollment;
     }
 
-    if (role !== "ADMIN" && !isHomeroomTeacher && !isEnrolledStudent) {
+    if (!isAdminRole(role) && !isHomeroomTeacher && !isEnrolledStudent) {
         throw new NotAuthorizedError();
     }
 

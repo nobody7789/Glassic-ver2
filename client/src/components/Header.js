@@ -1,18 +1,19 @@
 import Link from 'next/link';
+import { isAdminRole } from '../utils/roles';
 
 export default ({ currentUser }) => {
+  const adminUser = isAdminRole(currentUser?.role);
+
   const links = [
     { label: 'Xác minh học phí', href: '/verify' },
     !currentUser && { label: 'Đăng nhập', href: '/auth/signin' },
-    !currentUser && { label: 'Đăng ký Admin', href: '/auth/signup' },
-    currentUser && currentUser.role === 'ADMIN' && { label: 'Lớp học', href: '/?tab=classes' },
-    currentUser && currentUser.role === 'ADMIN' && { label: 'Giáo viên', href: '/?tab=teachers' },
-    currentUser && currentUser.role === 'ADMIN' && { label: 'Học sinh', href: '/?tab=students' },
-    currentUser && currentUser.role === 'ADMIN' && { label: 'Học phí', href: '/?tab=tuition' },
+    currentUser && adminUser && { label: 'Lớp học', href: '/?tab=classes' },
+    currentUser && adminUser && { label: 'Giáo viên', href: '/?tab=teachers' },
+    currentUser && adminUser && { label: 'Học sinh', href: '/?tab=students' },
+    currentUser && adminUser && { label: 'Học phí', href: '/?tab=tuition' },
     currentUser && currentUser.role === 'TEACHER' && { label: 'Lớp của tôi', href: '/' },
     currentUser && currentUser.role === 'STUDENT' && { label: 'Thời khóa biểu', href: '/?tab=schedule' },
-    currentUser && currentUser.role === 'STUDENT' && { label: 'Lớp học', href: '/?tab=my-class' },
-    currentUser && currentUser.role === 'STUDENT' && { label: 'Điểm danh', href: '/?tab=attendance' },
+    currentUser && currentUser.role === 'STUDENT' && { label: 'Kết quả', href: '/?tab=grades' },
     currentUser && currentUser.role === 'STUDENT' && { label: 'Học phí', href: '/?tab=tuition' },
     currentUser && { label: 'Đăng xuất', href: '/auth/signout' },
   ]

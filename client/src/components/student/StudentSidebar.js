@@ -1,12 +1,21 @@
 import React from 'react';
 
-const StudentSidebar = ({ activeTab, setActiveTab, activeClass, activeClasses = [], onSelectClass }) => {
+const StudentSidebar = ({
+  activeTab,
+  setActiveTab,
+  activeClass,
+  activeClasses = [],
+  onSelectClass,
+  overdueBadgeCount = 0,
+}) => {
   const menuItems = [
-    { id: 'schedule', label: 'Thời khóa biểu', icon: '📅' },
     { id: 'overview', label: 'Tổng quan', icon: '📊' },
+    { id: 'schedule', label: 'Thời khóa biểu', icon: '📅' },
     { id: 'my-class', label: 'Lớp học của tôi', icon: '🏫' },
     { id: 'attendance', label: 'Điểm danh', icon: '📋' },
-    { id: 'tuition', label: 'Học phí (MetaMask)', icon: '🦊' },
+    { id: 'grades', label: 'Kết quả học tập', icon: '🎓' },
+    { id: 'posts', label: 'Thông báo & Tài liệu', icon: '📢' },
+    { id: 'tuition', label: 'Học phí (MetaMask)', icon: '🦊', badge: overdueBadgeCount },
     { id: 'profile', label: 'Hồ sơ cá nhân', icon: '👤' }
   ];
 
@@ -40,7 +49,14 @@ const StudentSidebar = ({ activeTab, setActiveTab, activeClass, activeClasses = 
               }}
             >
               <span>{item.label}</span>
-              <span style={{ fontSize: '12px', opacity: isActive ? 1 : 0.6 }}>{item.icon}</span>
+              <span className="d-flex align-items-center gap-1">
+                {item.badge > 0 && (
+                  <span className="badge text-bg-danger rounded-pill" style={{ fontSize: '10px' }}>
+                    {item.badge}
+                  </span>
+                )}
+                <span style={{ fontSize: '12px', opacity: isActive ? 1 : 0.6 }}>{item.icon}</span>
+              </span>
             </button>
           );
         })}
@@ -60,12 +76,12 @@ const StudentSidebar = ({ activeTab, setActiveTab, activeClass, activeClasses = 
             >
               {activeClasses.map((c) => (
                 <option key={c.classId} value={c.classId}>
-                  {c.className} ({c.grade})
+                  {c.className} ({c.grade}){c.status === 'COMPLETED' ? ' — Đã hoàn thành' : ''}
                 </option>
               ))}
             </select>
             <div className="text-muted small" style={{ fontSize: '11px' }}>
-              Bạn đang học {activeClasses.length} lớp
+              Bạn có {activeClasses.length} lớp học
             </div>
           </div>
         ) : (
@@ -73,8 +89,13 @@ const StudentSidebar = ({ activeTab, setActiveTab, activeClass, activeClasses = 
             {activeClass ? `${activeClass.className} (${activeClass.grade})` : 'Chưa xếp lớp'}
           </div>
         )}
-        <div className="text-success small mt-1" style={{ fontSize: '11px' }}>
-          ● Đang theo học
+        <div
+          className={`small mt-1 ${
+            activeClass?.status === 'COMPLETED' ? 'text-secondary' : 'text-success'
+          }`}
+          style={{ fontSize: '11px' }}
+        >
+          {activeClass?.status === 'COMPLETED' ? '● Đã hoàn thành' : '● Đang theo học'}
         </div>
       </div>
     </div>

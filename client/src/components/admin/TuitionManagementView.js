@@ -3,12 +3,15 @@ import axios from 'axios';
 import Link from 'next/link';
 import { formatVnd, shortenAddress, shortenHash } from '../../utils/web3';
 
-const TuitionManagementView = () => {
+const TuitionManagementView = ({ onAlertsUpdated }) => {
   const [invoices, setInvoices] = useState([]);
+  const [dropoutReviewInvoices, setDropoutReviewInvoices] = useState([]);
   const [summary, setSummary] = useState({
     totalInvoices: 0,
     paidCount: 0,
     unpaidCount: 0,
+    overdueCount: 0,
+    lockedOverdueCount: 0,
     totalVnd: 0,
     collectedVnd: 0,
   });
@@ -22,9 +25,9 @@ const TuitionManagementView = () => {
   // Filter
   const [statusFilter, setStatusFilter] = useState('');
 
-  // Create modal / form state
+  // Create form state
   const [showCreateForm, setShowCreateForm] = useState(false);
-  const [targetType, setTargetType] = useState('student'); // 'student' | 'class'
+  const [targetType, setTargetType] = useState('student');
   const [formData, setFormData] = useState({
     studentId: '',
     classId: '',
@@ -32,10 +35,17 @@ const TuitionManagementView = () => {
     semester: 'HK1-2026',
     amountVnd: '2000000',
     amountEth: '0.001',
-    dueDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+    dueDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000)
+      .toISOString()
+      .split('T')[0],
     notes: '',
   });
   const [submitting, setSubmitting] = useState(false);
+
+  // Extend modal state
+  const [extendingInvoice, setExtendingInvoice] = useState(null);
+  const [newDueDate, setNewDueDate] = useState('');
+  const [actionLoadingCode, setActionLoadingCode] = useState(null);
 
   const fetchAllData = async (filterStatus = statusFilter) => {
     try {
@@ -50,13 +60,26 @@ const TuitionManagementView = () => {
       ]);
 
       setInvoices(tuitionRes.data.invoices || []);
+      setDropoutReviewInvoices(tuitionRes.data.dropoutReviewInvoices || []);
       setSummary(tuitionRes.data.summary || summary);
       setBlockchainConfig(configRes.data);
-      setStudents(Array.isArray(studentsRes.data) ? studentsRes.data : studentsRes.data.students || []);
-      setClasses(Array.isArray(classesRes.data) ? classesRes.data : classesRes.data.classes || []);
+      setStudents(
+        Array.isArray(studentsRes.data)
+          ? studentsRes.data
+          : studentsRes.data.students || []
+      );
+      setClasses(
+        Array.isArray(classesRes.data)
+          ? classesRes.data
+          : classesRes.data.classes || []
+      );
+      if (onAlertsUpdated) onAlertsUpdated();
     } catch (err) {
       console.error('Lỗi tải dữ liệu học phí:', err);
-      setError(err.response?.data?.errors?.[0]?.message || 'Không thể tải danh sách học phí.');
+      setError(
+        err.response?.data?.errors?.[0]?.message ||
+          'Không thể tải danh sách học phí.'
+      );
     } finally {
       setLoading(false);
     }
@@ -83,7 +106,7 @@ const TuitionManagementView = () => {
         semester: formData.semester,
         amountVnd: Number(formData.amountVnd),
         amountEth: formData.amountEth,
-        dueDate: new Date(formData.dueDate).toISOString(),
+        dueDate: new Date(`${formData.dueDate}T23:59:59`).toISOString(),
         notes: formData.notes,
         ...(targetType === 'student'
           ? { studentId: formData.studentId }
@@ -96,7 +119,8 @@ const TuitionManagementView = () => {
       await fetchAllData();
     } catch (err) {
       setError(
-        err.response?.data?.errors?.[0]?.message || 'Không thể tạo hóa đơn học phí.'
+        err.response?.data?.errors?.[0]?.message ||
+          'Không thể tạo hóa đơn học phí.'
       );
     } finally {
       setSubmitting(false);
@@ -110,8 +134,98 @@ const TuitionManagementView = () => {
       setSuccessMsg(`Đã xóa hóa đơn ${invoiceCode}.`);
       await fetchAllData();
     } catch (err) {
-      setError(err.response?.data?.errors?.[0]?.message || 'Không thể xóa hóa đơn.');
+      setError(
+        err.response?.data?.errors?.[0]?.message || 'Không thể xóa hóa đơn.'
+      );
     }
+  };
+
+  const openExtendModal = (inv) => {
+    setExtendingInvoice(inv);
+    setNewDueDate(
+      new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
+    );
+  };
+
+  const handleExtendDueDate = async (e) => {
+    e.preventDefault();
+    if (!extendingInvoice || !newDueDate) return;
+    try {
+      setActionLoadingCode(extendingInvoice.invoiceCode);
+      setError('');
+      const res = await axios.patch(
+        `/api/users/tuition/${extendingInvoice.invoiceCode}/extend`,
+        { newDueDate: new Date(`${newDueDate}T23:59:59`).toISOString() }
+      );
+      setSuccessMsg(res.data.message || 'Đã gia hạn hóa đơn thành công.');
+      setExtendingInvoice(null);
+      await fetchAllData();
+    } catch (err) {
+      setError(
+        err.response?.data?.errors?.[0]?.message || 'Không thể gia hạn hóa đơn.'
+      );
+    } finally {
+      setActionLoadingCode(null);
+    }
+  };
+
+  const handleDropStudent = async (inv) => {
+    const ok = window.confirm(
+      `XÁC NHẬN CHO NGHỈ HỌC?\n\nHọc sinh: ${inv.student?.studentName} (${inv.studentId})\nHóa đơn: ${inv.invoiceCode} (quá hạn ${inv.overdueInfo?.overdueDays} ngày)\n\nHệ thống sẽ chuyển toàn bộ lớp đang học của học sinh này sang trạng thái DROPPED và hủy hóa đơn quá hạn.`
+    );
+    if (!ok) return;
+
+    try {
+      setActionLoadingCode(inv.invoiceCode);
+      setError('');
+      const res = await axios.post(
+        `/api/users/tuition/${inv.invoiceCode}/drop-student`
+      );
+      setSuccessMsg(res.data.message || 'Đã cập nhật trạng thái nghỉ học.');
+      await fetchAllData();
+    } catch (err) {
+      setError(
+        err.response?.data?.errors?.[0]?.message ||
+          'Không thể thực hiện cho nghỉ học.'
+      );
+    } finally {
+      setActionLoadingCode(null);
+    }
+  };
+
+  const renderStatusBadge = (inv) => {
+    if (inv.status === 'PAID') {
+      return <span className="badge text-bg-success rounded-1">Đã thanh toán</span>;
+    }
+    if (inv.status === 'CANCELLED') {
+      return <span className="badge text-bg-secondary rounded-1">Đã hủy / Nghỉ học</span>;
+    }
+    const ov = inv.overdueInfo;
+    if (ov?.overdueLevel >= 3) {
+      return (
+        <div className="d-flex flex-column gap-1">
+          <span className="badge text-bg-danger rounded-1">
+            Quá hạn ({ov.overdueDays} ngày)
+          </span>
+          <span className="text-danger fw-semibold" style={{ fontSize: '11px' }}>
+            🔒 Đã khóa đóng tiền
+          </span>
+        </div>
+      );
+    }
+    if (ov?.overdueLevel >= 1) {
+      return (
+        <div className="d-flex flex-column gap-1">
+          <span className="badge text-bg-danger rounded-1">
+            Quá hạn ({ov.overdueDays} ngày)
+          </span>
+          <span className="text-warning-emphasis" style={{ fontSize: '11px' }}>
+            {ov.overdueLevel === 2 ? 'Đã bật popup nhắc' : 'Đã gửi nhắc nhở'}
+          </span>
+        </div>
+      );
+    }
+    return <span className="badge text-bg-warning rounded-1">Chưa đóng</span>;
   };
 
   return (
@@ -122,7 +236,7 @@ const TuitionManagementView = () => {
           <div>
             <h5 className="fw-bold mb-1 text-dark">Quản Lý Học Phí (Blockchain)</h5>
             <div className="text-secondary small">
-              Tạo khoản thu học phí, theo dõi thanh toán qua MetaMask và xác minh minh bạch trên Smart Contract.
+              Tạo khoản thu có hạn đóng, theo dõi thanh toán qua MetaMask, cảnh báo quá hạn 1/2/3 ngày và xác minh Smart Contract.
             </div>
           </div>
           <div className="d-flex gap-2">
@@ -158,7 +272,7 @@ const TuitionManagementView = () => {
                 </span>
               ) : (
                 <span className="ms-2 text-danger fw-semibold">
-                  Chưa cấu hình TUITION_CONTRACT_ADDRESS trong server/.env
+                  Chưa cấu hình TUITION_CONTRACT_ADDRESS
                 </span>
               )}
             </div>
@@ -184,6 +298,62 @@ const TuitionManagementView = () => {
         <div className="alert alert-success py-2 px-3 small rounded-1 mb-0">{successMsg}</div>
       )}
 
+      {/* Cảnh báo Admin xem xét cho nghỉ học khi quá hạn > 3 ngày */}
+      {dropoutReviewInvoices.length > 0 && (
+        <div className="card border-danger rounded-1 bg-danger-subtle p-3">
+          <div className="d-flex justify-content-between align-items-center mb-2">
+            <h6 className="fw-bold text-danger mb-0">
+              ⚠️ Nhắc Nhở Admin: {dropoutReviewInvoices.length} Học Sinh Quá Hạn Học Phí Trên 3 Ngày (Đã Khóa Đóng Tiền)
+            </h6>
+            <span className="badge text-bg-danger rounded-1">
+              Cần xem xét cho nghỉ học
+            </span>
+          </div>
+          <p className="small text-dark mb-2">
+            Các học sinh dưới đây đã quá hạn đóng học phí hơn 3 ngày nên hệ thống đã tự động khóa thanh toán. Admin vui lòng xem xét <strong>cho nghỉ học</strong> hoặc <strong>gia hạn hạn đóng</strong>:
+          </p>
+          <div className="d-flex flex-column gap-2">
+            {dropoutReviewInvoices.map((inv) => (
+              <div
+                key={inv.invoiceCode}
+                className="bg-white border border-danger-subtle rounded-1 p-2 px-3 d-flex flex-wrap justify-content-between align-items-center gap-2 small"
+              >
+                <div>
+                  <strong>
+                    {inv.student?.studentName} ({inv.studentId})
+                  </strong>{' '}
+                  — <code>{inv.invoiceCode}</code> • {inv.title} •{' '}
+                  <span className="text-danger fw-bold">
+                    Quá hạn {inv.overdueInfo?.overdueDays} ngày
+                  </span>{' '}
+                  (Hạn: {new Date(inv.dueDate).toLocaleDateString('vi-VN')})
+                </div>
+                <div className="d-flex gap-2">
+                  <button
+                    type="button"
+                    disabled={actionLoadingCode === inv.invoiceCode}
+                    onClick={() => openExtendModal(inv)}
+                    className="btn btn-outline-dark btn-sm rounded-1"
+                    style={{ fontSize: '12px' }}
+                  >
+                    Gia hạn thêm
+                  </button>
+                  <button
+                    type="button"
+                    disabled={actionLoadingCode === inv.invoiceCode}
+                    onClick={() => handleDropStudent(inv)}
+                    className="btn btn-danger btn-sm rounded-1"
+                    style={{ fontSize: '12px' }}
+                  >
+                    Cho nghỉ học (DROPPED)
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Summary KPIs */}
       <div className="row g-3">
         <div className="col-6 col-lg-3">
@@ -200,8 +370,13 @@ const TuitionManagementView = () => {
         </div>
         <div className="col-6 col-lg-3">
           <div className="card border rounded-1 bg-white p-3">
-            <div className="text-secondary small">Chưa thanh toán</div>
-            <div className="fs-4 fw-bold text-warning">{summary.unpaidCount}</div>
+            <div className="text-secondary small">Quá hạn / Bị khóa (&gt;3 ngày)</div>
+            <div className="fs-4 fw-bold text-danger">
+              {summary.overdueCount || 0}{' '}
+              <span className="fs-6 text-secondary fw-normal">
+                ({summary.lockedOverdueCount || 0} khóa)
+              </span>
+            </div>
           </div>
         </div>
         <div className="col-6 col-lg-3">
@@ -305,7 +480,7 @@ const TuitionManagementView = () => {
               </div>
 
               <div className="col-md-6">
-                <label className="form-label small fw-semibold">Hạn đóng *</label>
+                <label className="form-label small fw-semibold">Hạn đóng học phí *</label>
                 <input
                   type="date"
                   className="form-control form-control-sm rounded-1"
@@ -313,6 +488,9 @@ const TuitionManagementView = () => {
                   value={formData.dueDate}
                   onChange={(e) => setFormData({ ...formData, dueDate: e.target.value })}
                 />
+                <div className="form-text" style={{ fontSize: '11px' }}>
+                  Quá hạn &gt;1 ngày: cảnh báo • &gt;2 ngày: popup khi vào • &gt;3 ngày: khóa đóng tiền &amp; nhắc Admin.
+                </div>
               </div>
 
               <div className="col-md-4">
@@ -340,9 +518,6 @@ const TuitionManagementView = () => {
                   value={formData.amountEth}
                   onChange={(e) => setFormData({ ...formData, amountEth: e.target.value })}
                 />
-                <div className="form-text" style={{ fontSize: '11px' }}>
-                  Nên để 0.001 – 0.005 ETH khi test trên Sepolia.
-                </div>
               </div>
 
               <div className="col-md-4">
@@ -376,6 +551,59 @@ const TuitionManagementView = () => {
         </div>
       )}
 
+      {/* Extend Due Date Modal */}
+      {extendingInvoice && (
+        <div
+          className="modal d-block"
+          tabIndex="-1"
+          style={{ backgroundColor: 'rgba(0,0,0,0.45)', zIndex: 1055 }}
+        >
+          <div className="modal-dialog modal-dialog-centered modal-sm">
+            <div className="modal-content rounded-1">
+              <form onSubmit={handleExtendDueDate}>
+                <div className="modal-header py-2 px-3">
+                  <h6 className="modal-title fw-bold mb-0">Gia Hạn Hạn Đóng</h6>
+                  <button
+                    type="button"
+                    className="btn-close"
+                    onClick={() => setExtendingInvoice(null)}
+                  />
+                </div>
+                <div className="modal-body small">
+                  <div className="mb-2">
+                    Hóa đơn: <code>{extendingInvoice.invoiceCode}</code>
+                  </div>
+                  <label className="form-label fw-semibold">Chọn hạn đóng mới *</label>
+                  <input
+                    type="date"
+                    className="form-control form-control-sm rounded-1"
+                    required
+                    value={newDueDate}
+                    onChange={(e) => setNewDueDate(e.target.value)}
+                  />
+                </div>
+                <div className="modal-footer py-2 px-3">
+                  <button
+                    type="button"
+                    className="btn btn-outline-secondary btn-sm rounded-1"
+                    onClick={() => setExtendingInvoice(null)}
+                  >
+                    Hủy
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={Boolean(actionLoadingCode)}
+                    className="btn btn-dark btn-sm rounded-1"
+                  >
+                    Xác nhận gia hạn
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Invoice Table */}
       <div className="card border rounded-1 bg-white">
         <div className="p-3 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
@@ -387,6 +615,7 @@ const TuitionManagementView = () => {
               { id: '', label: 'Tất cả' },
               { id: 'UNPAID', label: 'Chưa đóng' },
               { id: 'PAID', label: 'Đã đóng' },
+              { id: 'CANCELLED', label: 'Đã hủy' },
             ].map((f) => (
               <button
                 key={f.id}
@@ -431,7 +660,12 @@ const TuitionManagementView = () => {
                 </tr>
               ) : (
                 invoices.map((inv) => (
-                  <tr key={inv.invoiceCode}>
+                  <tr
+                    key={inv.invoiceCode}
+                    className={
+                      inv.overdueInfo?.overdueLevel >= 3 ? 'table-danger' : ''
+                    }
+                  >
                     <td>
                       <code className="fw-semibold text-dark">{inv.invoiceCode}</code>
                     </td>
@@ -444,7 +678,9 @@ const TuitionManagementView = () => {
                     </td>
                     <td>
                       <div>{inv.title}</div>
-                      <span className="badge text-bg-light border fw-normal">{inv.semester}</span>
+                      <span className="badge text-bg-light border fw-normal">
+                        {inv.semester}
+                      </span>
                     </td>
                     <td>
                       <div className="fw-semibold">{formatVnd(inv.amountVnd)}</div>
@@ -452,14 +688,15 @@ const TuitionManagementView = () => {
                         {inv.amountEth} ETH
                       </div>
                     </td>
-                    <td>{new Date(inv.dueDate).toLocaleDateString('vi-VN')}</td>
                     <td>
-                      {inv.status === 'PAID' ? (
-                        <span className="badge text-bg-success rounded-1">Đã thanh toán</span>
-                      ) : (
-                        <span className="badge text-bg-warning rounded-1">Chưa đóng</span>
+                      <div>{new Date(inv.dueDate).toLocaleDateString('vi-VN')}</div>
+                      {inv.overdueInfo?.isOverdue && (
+                        <div className="text-danger fw-semibold" style={{ fontSize: '11px' }}>
+                          Quá hạn {inv.overdueInfo.overdueDays} ngày
+                        </div>
                       )}
                     </td>
+                    <td>{renderStatusBadge(inv)}</td>
                     <td>
                       {inv.txHash ? (
                         <div>
@@ -474,7 +711,9 @@ const TuitionManagementView = () => {
                               {shortenHash(inv.txHash)} ↗
                             </a>
                           ) : (
-                            <code style={{ fontSize: '12px' }}>{shortenHash(inv.txHash)}</code>
+                            <code style={{ fontSize: '12px' }}>
+                              {shortenHash(inv.txHash)}
+                            </code>
                           )}
                           <div className="text-secondary" style={{ fontSize: '11px' }}>
                             Ví: {shortenAddress(inv.payerWallet)}
@@ -485,7 +724,7 @@ const TuitionManagementView = () => {
                       )}
                     </td>
                     <td className="text-end">
-                      <div className="d-flex justify-content-end gap-1">
+                      <div className="d-flex justify-content-end gap-1 flex-wrap">
                         <Link
                           href={`/verify?q=${encodeURIComponent(inv.invoiceCode)}`}
                           className="btn btn-outline-dark btn-sm rounded-1"
@@ -493,6 +732,16 @@ const TuitionManagementView = () => {
                         >
                           Xác minh
                         </Link>
+                        {inv.status === 'UNPAID' && (
+                          <button
+                            type="button"
+                            onClick={() => openExtendModal(inv)}
+                            className="btn btn-outline-primary btn-sm rounded-1"
+                            style={{ fontSize: '12px' }}
+                          >
+                            Gia hạn
+                          </button>
+                        )}
                         {inv.status !== 'PAID' && (
                           <button
                             type="button"

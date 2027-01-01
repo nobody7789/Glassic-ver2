@@ -9,6 +9,7 @@ datasource db {
 
 // ================= ENUMS =================
 enum Role {
+  SUPER_ADMIN
   ADMIN
   TEACHER
   STUDENT
@@ -33,6 +34,12 @@ enum AttendanceState {
   EXCUSED
 }
 
+enum PostCategory {
+  ANNOUNCEMENT
+  MATERIAL
+  ASSIGNMENT
+}
+
 enum TuitionStatus {
   UNPAID
   PAID
@@ -42,15 +49,34 @@ enum TuitionStatus {
 // ================= MODELS =================
 
 model User {
-  id        Int      @id @default(autoincrement())
-  userId    String   @unique 
-  username  String  
-  password  String
-  role      Role     @default(STUDENT)
-  createdAt DateTime @default(now())
-  
-  teacher   Teacher?
-  student   Student?
+  id                Int                @id @default(autoincrement())
+  userId            String             @unique
+  username          String             @unique
+  email             String?            @unique
+  password          String?
+  googleId          String?            @unique
+  role              Role               @default(STUDENT)
+  createdAt         DateTime           @default(now())
+
+  teacher           Teacher?
+  student           Student?
+  passwordResetOtps PasswordResetOtp[]
+}
+
+model PasswordResetOtp {
+  id        Int       @id @default(autoincrement())
+  userId    String
+  email     String
+  otpHash   String
+  attempts  Int       @default(0)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user      User      @relation(fields: [userId], references: [userId], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([email, createdAt])
 }
 
 model Teacher {
@@ -61,49 +87,57 @@ model Teacher {
   email           String
   gender          String
   address         String
-  
+
   userId          String   @unique
   user            User     @relation(fields: [userId], references: [userId])
-  
-  homeroomClasses Class[]  
+
+  homeroomClasses Class[]
+  posts           Post[]
 }
 
 model Student {
-  studentId       String   @id 
+  studentId       String             @id
   studentName     String
   dateOfBirth     String
   phoneNumber     String
   email           String
   gender          String
   address         String
-  
-  userId          String   @unique
-  user            User     @relation(fields: [userId], references: [userId])
+
+  userId          String             @unique
+  user            User               @relation(fields: [userId], references: [userId])
 
   enrollments     Student_Class[]
-  
   attendance      AttendanceRecord[]
-
+  grades          Grade[]
+  postClicks      PostClick[]
   tuitionInvoices TuitionInvoice[]
 }
 
 model Class {
-  classId           String      @id
+  classId           String           @id
   className         String
   grade             String
-  maxStudents       Int         @default(40)
-  status            ClassStatus @default(ACTIVE)
+  maxStudents       Int              @default(40)
+  status            ClassStatus      @default(ACTIVE)
   startDate         DateTime?
   endDate           DateTime?
-  createdAt         DateTime    @default(now())
-  
+  createdAt         DateTime         @default(now())
+
   homeroomTeacherId String?
-  homeroomTeacher   Teacher?    @relation(fields: [homeroomTeacherId], references: [teacherId])
-  
+  homeroomTeacher   Teacher?         @relation(fields: [homeroomTeacherId], references: [teacherId])
+
+  // Cấu hình trọng số điểm & khóa sổ điểm
+  attendanceWeight  Float            @default(0.1)
+  componentWeight   Float            @default(0.2)
+  midtermWeight     Float            @default(0.3)
+  finalWeight       Float            @default(0.4)
+  isGradeLocked     Boolean          @default(false)
+
   enrollments       Student_Class[]
-
   schedules         Schedule[]
-
+  grades            Grade[]
+  posts             Post[]
   tuitionInvoices   TuitionInvoice[]
 }
 
@@ -113,7 +147,7 @@ model Student_Class {
   classId     String
   joinDate    DateTime         @default(now())
   status      EnrollmentStatus @default(ACTIVE)
-  
+
   student     Student          @relation(fields: [studentId], references: [studentId])
   class       Class            @relation(fields: [classId], references: [classId])
 
@@ -121,15 +155,14 @@ model Student_Class {
 }
 
 model Schedule {
-  scheduleId   Int      @id @default(autoincrement())
+  scheduleId   Int                @id @default(autoincrement())
   classId      String
-  lessonTopic  String?  
+  lessonTopic  String?
   room         String?
   startTime    DateTime
   endTime      DateTime
-  
-  class        Class    @relation(fields: [classId], references: [classId])
-  
+
+  class        Class              @relation(fields: [classId], references: [classId])
   attendances  AttendanceRecord[]
 }
 
@@ -140,11 +173,62 @@ model AttendanceRecord {
   status       AttendanceState @default(PRESENT)
   notes        String?
   recordedAt   DateTime        @default(now())
-  
+
   schedule     Schedule        @relation(fields: [scheduleId], references: [scheduleId])
   student      Student         @relation(fields: [studentId], references: [studentId])
 
   @@unique([scheduleId, studentId])
+}
+
+model Grade {
+  id              Int      @id @default(autoincrement())
+  studentId       String
+  classId         String
+  attendanceScore Float?
+  componentScore  Float?
+  midtermScore    Float?
+  finalScore      Float?
+  averageScore    Float?
+  classification  String?
+  comment         String?
+  updatedAt       DateTime @updatedAt
+
+  student         Student  @relation(fields: [studentId], references: [studentId])
+  class           Class    @relation(fields: [classId], references: [classId])
+
+  @@unique([studentId, classId])
+}
+
+model Post {
+  id            Int          @id @default(autoincrement())
+  title         String
+  content       String
+  category      PostCategory @default(ANNOUNCEMENT)
+  attachmentUrl String?
+  isPinned      Boolean      @default(false)
+  classId       String
+  teacherId     String
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  class         Class        @relation(fields: [classId], references: [classId])
+  teacher       Teacher      @relation(fields: [teacherId], references: [teacherId])
+
+  clicks        PostClick[]
+}
+
+model PostClick {
+  id         Int      @id @default(autoincrement())
+  postId     Int
+  studentId  String
+  actionType String   @default("VIEW") // VIEW | DOWNLOAD
+  createdAt  DateTime @default(now())
+
+  post       Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  student    Student  @relation(fields: [studentId], references: [studentId], onDelete: Cascade)
+
+  @@index([studentId, createdAt])
+  @@index([postId])
 }
 
 model TuitionInvoice {

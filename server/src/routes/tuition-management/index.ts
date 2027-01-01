@@ -19,6 +19,80 @@ import {
 
 const router = express.Router();
 
+const MS_PER_DAY = 1000 * 60 * 60 * 24;
+
+export interface OverdueInfo {
+  isOverdue: boolean;
+  overdueDays: number;
+  overdueLevel: 0 | 1 | 2 | 3; // 0: trong han, 1: >1 ngay, 2: >2 ngay (popup), 3: >3 ngay (khoa + canh bao admin)
+  paymentLocked: boolean;
+  reminderMessage: string | null;
+  adminWarningMessage: string | null;
+}
+
+function computeOverdueInfo(invoice: {
+  status: TuitionStatus;
+  dueDate: Date;
+  invoiceCode: string;
+}): OverdueInfo {
+  if (invoice.status !== TuitionStatus.UNPAID) {
+    return {
+      isOverdue: false,
+      overdueDays: 0,
+      overdueLevel: 0,
+      paymentLocked: false,
+      reminderMessage: null,
+      adminWarningMessage: null,
+    };
+  }
+
+  const diffMs = Date.now() - new Date(invoice.dueDate).getTime();
+  const exactDays = diffMs > 0 ? diffMs / MS_PER_DAY : 0;
+  const overdueDays = Math.floor(exactDays);
+
+  if (exactDays >= 3) {
+    return {
+      isOverdue: true,
+      overdueDays,
+      overdueLevel: 3,
+      paymentLocked: true,
+      reminderMessage: `Hóa đơn ${invoice.invoiceCode} đã quá hạn ${overdueDays} ngày (quá 3 ngày). Cổng thanh toán đã bị khóa, vui lòng liên hệ quản trị viên ngay để tránh bị cho nghỉ học.`,
+      adminWarningMessage: `Quá hạn ${overdueDays} ngày (> 3 ngày) — Đã khóa đóng tiền. Đề nghị Admin xem xét cho nghỉ học hoặc gia hạn.`,
+    };
+  }
+
+  if (exactDays >= 2) {
+    return {
+      isOverdue: true,
+      overdueDays,
+      overdueLevel: 2,
+      paymentLocked: false,
+      reminderMessage: `Khẩn cấp: Hóa đơn ${invoice.invoiceCode} đã quá hạn ${overdueDays} ngày! Nếu quá 3 ngày hệ thống sẽ khóa đóng tiền và chuyển Admin xem xét cho nghỉ học.`,
+      adminWarningMessage: null,
+    };
+  }
+
+  if (exactDays >= 1) {
+    return {
+      isOverdue: true,
+      overdueDays,
+      overdueLevel: 1,
+      paymentLocked: false,
+      reminderMessage: `Nhắc nhở: Hóa đơn ${invoice.invoiceCode} đã quá hạn ${overdueDays} ngày. Vui lòng hoàn tất thanh toán học phí qua MetaMask sớm nhất.`,
+      adminWarningMessage: null,
+    };
+  }
+
+  return {
+    isOverdue: false,
+    overdueDays: 0,
+    overdueLevel: 0,
+    paymentLocked: false,
+    reminderMessage: null,
+    adminWarningMessage: null,
+  };
+}
+
 function generateInvoiceCode(semester: string, studentId: string): string {
   const cleanSem = semester
     .replace(/[^A-Za-z0-9]/g, "")
@@ -47,7 +121,7 @@ router.get("/api/users/tuition/config", async (_req: Request, res: Response) => 
 });
 
 // =========================================================================
-// 2. ADMIN: Danh sách toàn bộ hóa đơn học phí + thống kê
+// 2. ADMIN: Danh sách toàn bộ hóa đơn học phí + thống kê + cảnh báo quá hạn
 // =========================================================================
 router.get(
   "/api/users/tuition",
@@ -66,7 +140,7 @@ router.get(
       where.classId = classId.trim();
     }
 
-    const invoices = await prisma.tuitionInvoice.findMany({
+    const rawInvoices = await prisma.tuitionInvoice.findMany({
       where,
       include: {
         student: {
@@ -88,17 +162,35 @@ router.get(
       orderBy: { createdAt: "desc" },
     });
 
+    const invoices = rawInvoices.map((inv) => ({
+      ...inv,
+      overdueInfo: computeOverdueInfo(inv),
+    }));
+
+    const overdue1PlusCount = invoices.filter(
+      (i) => i.overdueInfo.overdueLevel >= 1
+    ).length;
+    const dropoutReviewInvoices = invoices.filter(
+      (i) => i.overdueInfo.overdueLevel >= 3
+    );
+
     const summary = {
       totalInvoices: invoices.length,
       paidCount: invoices.filter((i) => i.status === TuitionStatus.PAID).length,
       unpaidCount: invoices.filter((i) => i.status === TuitionStatus.UNPAID).length,
+      overdueCount: overdue1PlusCount,
+      lockedOverdueCount: dropoutReviewInvoices.length,
       totalVnd: invoices.reduce((acc, i) => acc + i.amountVnd, 0),
       collectedVnd: invoices
         .filter((i) => i.status === TuitionStatus.PAID)
         .reduce((acc, i) => acc + i.amountVnd, 0),
     };
 
-    res.status(200).send({ invoices, summary });
+    res.status(200).send({
+      invoices,
+      summary,
+      dropoutReviewInvoices,
+    });
   }
 );
 
@@ -147,7 +239,6 @@ router.post(
     const parsedDueDate = new Date(dueDate);
     const amountEthStr = String(amountEth).trim();
 
-    // Trường hợp 1: Tạo hóa đơn cho 1 học sinh cụ thể
     if (studentId) {
       const student = await prisma.student.findUnique({
         where: { studentId: String(studentId) },
@@ -177,11 +268,10 @@ router.post(
       return res.status(201).send({
         message: "Đã tạo hóa đơn học phí thành công.",
         createdCount: 1,
-        invoices: [invoice],
+        invoices: [{ ...invoice, overdueInfo: computeOverdueInfo(invoice) }],
       });
     }
 
-    // Trường hợp 2: Tạo hàng loạt cho tất cả học sinh ACTIVE trong lớp
     const enrollments = await prisma.student_Class.findMany({
       where: {
         classId: String(classId),
@@ -217,13 +307,107 @@ router.post(
     return res.status(201).send({
       message: `Đã tạo ${createdInvoices.length} hóa đơn học phí cho lớp ${classId}.`,
       createdCount: createdInvoices.length,
-      invoices: createdInvoices,
+      invoices: createdInvoices.map((inv) => ({
+        ...inv,
+        overdueInfo: computeOverdueInfo(inv),
+      })),
     });
   }
 );
 
 // =========================================================================
-// 4. ADMIN: Xóa hóa đơn (chỉ cho phép xóa khi CHƯA thanh toán)
+// 4. ADMIN: Gia hạn hạn đóng học phí (mở lại cổng đóng tiền cho học sinh)
+// =========================================================================
+router.patch(
+  "/api/users/tuition/:invoiceCode/extend",
+  requireAdmin,
+  [body("newDueDate").isISO8601().withMessage("Hạn đóng mới không hợp lệ")],
+  validateRequest,
+  async (req: Request, res: Response) => {
+    const invoiceCode = String(req.params.invoiceCode);
+    const { newDueDate, notes } = req.body;
+
+    const invoice = await prisma.tuitionInvoice.findUnique({
+      where: { invoiceCode },
+    });
+    if (!invoice) {
+      throw new NotFoundError();
+    }
+    if (invoice.status !== TuitionStatus.UNPAID) {
+      throw new BadRequestError("Chỉ có thể gia hạn cho hóa đơn chưa thanh toán.");
+    }
+
+    const updated = await prisma.tuitionInvoice.update({
+      where: { invoiceCode },
+      data: {
+        dueDate: new Date(newDueDate),
+        notes: notes
+          ? String(notes).trim()
+          : `${invoice.notes ? invoice.notes + " | " : ""}Admin gia hạn đến ${new Date(
+              newDueDate
+            ).toLocaleDateString("vi-VN")}`,
+      },
+    });
+
+    res.status(200).send({
+      message: `Đã gia hạn hóa đơn ${invoiceCode} thành công.`,
+      invoice: { ...updated, overdueInfo: computeOverdueInfo(updated) },
+    });
+  }
+);
+
+// =========================================================================
+// 5. ADMIN: Cho học sinh nghỉ học (DROPPED) do quá hạn học phí > 3 ngày
+// =========================================================================
+router.post(
+  "/api/users/tuition/:invoiceCode/drop-student",
+  requireAdmin,
+  async (req: Request, res: Response) => {
+    const invoiceCode = String(req.params.invoiceCode);
+    const invoice = await prisma.tuitionInvoice.findUnique({
+      where: { invoiceCode },
+      include: { student: true },
+    });
+    if (!invoice) {
+      throw new NotFoundError();
+    }
+
+    const overdueInfo = computeOverdueInfo(invoice);
+    if (invoice.status !== TuitionStatus.UNPAID || overdueInfo.overdueLevel < 3) {
+      throw new BadRequestError(
+        "Chỉ áp dụng xét cho nghỉ học với hóa đơn chưa thanh toán quá hạn trên 3 ngày."
+      );
+    }
+
+    const [droppedEnrollments, cancelledInvoice] = await prisma.$transaction([
+      prisma.student_Class.updateMany({
+        where: {
+          studentId: invoice.studentId,
+          status: EnrollmentStatus.ACTIVE,
+        },
+        data: { status: EnrollmentStatus.DROPPED },
+      }),
+      prisma.tuitionInvoice.update({
+        where: { invoiceCode },
+        data: {
+          status: TuitionStatus.CANCELLED,
+          notes: `${
+            invoice.notes ? invoice.notes + " | " : ""
+          }Admin đã cho nghỉ học do quá hạn học phí ${overdueInfo.overdueDays} ngày`,
+        },
+      }),
+    ]);
+
+    res.status(200).send({
+      message: `Đã chuyển học sinh ${invoice.student.studentName} (${invoice.studentId}) sang trạng thái NGHỈ HỌC (DROPPED) ở ${droppedEnrollments.count} lớp và hủy hóa đơn quá hạn.`,
+      droppedCount: droppedEnrollments.count,
+      invoice: cancelledInvoice,
+    });
+  }
+);
+
+// =========================================================================
+// 6. ADMIN: Xóa hóa đơn (chỉ cho phép xóa khi CHƯA thanh toán)
 // =========================================================================
 router.delete(
   "/api/users/tuition/:invoiceCode",
@@ -253,7 +437,7 @@ router.delete(
 );
 
 // =========================================================================
-// 5. STUDENT: Xem danh sách hóa đơn học phí của bản thân
+// 7. STUDENT: Xem danh sách hóa đơn học phí + thông tin nhắc nhở quá hạn
 // =========================================================================
 router.get(
   "/api/users/tuition/my",
@@ -267,7 +451,7 @@ router.get(
       throw new NotFoundError();
     }
 
-    const invoices = await prisma.tuitionInvoice.findMany({
+    const rawInvoices = await prisma.tuitionInvoice.findMany({
       where: { studentId: student.studentId },
       include: {
         class: {
@@ -277,6 +461,21 @@ router.get(
       orderBy: [{ status: "asc" }, { dueDate: "asc" }],
     });
 
+    const invoices = rawInvoices.map((inv) => ({
+      ...inv,
+      overdueInfo: computeOverdueInfo(inv),
+    }));
+
+    const overdue1Invoices = invoices.filter(
+      (i) => i.overdueInfo.overdueLevel === 1
+    );
+    const urgentInvoices = invoices.filter(
+      (i) => i.overdueInfo.overdueLevel === 2
+    );
+    const lockedInvoices = invoices.filter(
+      (i) => i.overdueInfo.overdueLevel >= 3
+    );
+
     const config = getBlockchainConfig();
 
     res.status(200).send({
@@ -285,6 +484,16 @@ router.get(
         studentName: student.studentName,
       },
       invoices,
+      overdueSummary: {
+        hasOverdue1Day: overdue1Invoices.length > 0,
+        hasOverdue2Days: urgentInvoices.length > 0,
+        hasOverdue3Days: lockedInvoices.length > 0,
+        showLoginReminderModal:
+          urgentInvoices.length > 0 || lockedInvoices.length > 0,
+        overdue1Invoices,
+        urgentInvoices,
+        lockedInvoices,
+      },
       blockchain: {
         contractAddress: config.contractAddress,
         chainId: config.chainId,
@@ -297,8 +506,8 @@ router.get(
 );
 
 // =========================================================================
-// 6. STUDENT: Xác nhận thanh toán sau khi gửi giao dịch MetaMask
-//    Backend tự động xác minh trực tiếp trên Smart Contract trước khi đổi PAID
+// 8. STUDENT: Xác nhận thanh toán sau khi gửi giao dịch MetaMask
+//    Chặn nếu quá hạn > 3 ngày + xác minh trực tiếp trên Smart Contract
 // =========================================================================
 router.post(
   "/api/users/tuition/:invoiceCode/confirm-payment",
@@ -332,7 +541,17 @@ router.post(
       throw new BadRequestError("Hóa đơn này đã được thanh toán trước đó.");
     }
 
-    // Xác minh giao dịch thật trực tiếp trên Blockchain
+    if (invoice.status === TuitionStatus.CANCELLED) {
+      throw new BadRequestError("Hóa đơn này đã bị hủy.");
+    }
+
+    const overdueInfo = computeOverdueInfo(invoice);
+    if (overdueInfo.paymentLocked) {
+      throw new BadRequestError(
+        `Hóa đơn đã quá hạn ${overdueInfo.overdueDays} ngày (vượt quá 3 ngày). Hệ thống đã khóa thanh toán, vui lòng liên hệ Admin để xem xét gia hạn.`
+      );
+    }
+
     let verifiedProof;
     try {
       verifiedProof = await verifyTransactionOnChain(
@@ -365,22 +584,23 @@ router.post(
 
     res.status(200).send({
       message: "Thanh toán đã được xác minh trên Blockchain và cập nhật thành công!",
-      invoice: updated,
+      invoice: { ...updated, overdueInfo: computeOverdueInfo(updated) },
       onChain: verifiedProof,
     });
   }
 );
 
 // =========================================================================
-// 7. PUBLIC: Xác minh học phí công khai (bằng mã hóa đơn hoặc txHash)
-//    Đối chiếu dữ liệu Database với dữ liệu bất biến trên Smart Contract
+// 9. PUBLIC: Xác minh học phí công khai (bằng mã hóa đơn hoặc txHash)
 // =========================================================================
 router.get(
   "/api/users/tuition/verify/:query",
   async (req: Request, res: Response) => {
     const query = String(req.params.query || "").trim();
     if (!query) {
-      throw new BadRequestError("Vui lòng nhập mã hóa đơn hoặc mã giao dịch (txHash).");
+      throw new BadRequestError(
+        "Vui lòng nhập mã hóa đơn hoặc mã giao dịch (txHash)."
+      );
     }
 
     const isTxHash = /^0x([A-Fa-f0-9]{64})$/.test(query);
@@ -405,7 +625,11 @@ router.get(
     });
 
     const config = getBlockchainConfig();
-    const invoiceCodeToCheck = invoice ? invoice.invoiceCode : !isTxHash ? query : null;
+    const invoiceCodeToCheck = invoice
+      ? invoice.invoiceCode
+      : !isTxHash
+      ? query
+      : null;
 
     let onChain = null;
     let onChainError: string | null = null;
@@ -443,9 +667,7 @@ router.get(
       }
     }
 
-    const verified = Boolean(
-      onChain?.paid && mismatchReasons.length === 0
-    );
+    const verified = Boolean(onChain?.paid && mismatchReasons.length === 0);
 
     const txHash = invoice?.txHash || (isTxHash ? query : null);
     const explorerTxUrl =
@@ -456,7 +678,9 @@ router.get(
     res.status(200).send({
       query,
       foundInDb: Boolean(invoice),
-      invoice,
+      invoice: invoice
+        ? { ...invoice, overdueInfo: computeOverdueInfo(invoice) }
+        : null,
       onChain,
       onChainError,
       verified,
@@ -473,7 +697,7 @@ router.get(
 );
 
 // =========================================================================
-// 8. PUBLIC/SYNC: Đồng bộ hóa đơn từ Blockchain về Database nếu đã đóng On-chain
+// 10. PUBLIC/SYNC: Đồng bộ hóa đơn từ Blockchain về Database
 // =========================================================================
 router.post(
   "/api/users/tuition/:invoiceCode/sync",
